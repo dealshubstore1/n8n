@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: n8n-service
+    plan: free
+    runtime: image
+    image:
+      url: docker.io/n8nio/n8n:latest
+    healthCheckPath: /
+    envVars:
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_DATABASE
+        fromDatabase: { name: n8n-db, property: database }
+      - key: DB_POSTGRESDB_HOST
+        fromDatabase: { name: n8n-db, property: host }
+      - key: DB_POSTGRESDB_PORT
+        fromDatabase: { name: n8n-db, property: port }
+      - key: DB_POSTGRESDB_USER
+        fromDatabase: { name: n8n-db, property: user }
+      - key: DB_POSTGRESDB_PASSWORD
+        fromDatabase: { name: n8n-db, property: password }
+      - key: DB_POSTGRESDB_SSL
+        value: "true"
+      - key: N8N_BASIC_AUTH_ACTIVE
+        value: "true"
+      - key: N8N_BASIC_AUTH_USER
+        sync: false          # you’ll be prompted to fill
+      - key: N8N_BASIC_AUTH_PASSWORD
+        sync: false          # you’ll be prompted to fill
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true  # secure random
+      - key: N8N_PROTOCOL
+        value: "https"
+      - key: GENERIC_TIMEZONE
+        value: "Asia/Karachi"
+      - key: WEBHOOK_URL
+        sync: false          # paste your onrender URL after first deploy
+
+databases:
+  - name: n8n-db
+    plan: free
